@@ -1,0 +1,2597 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Golden Shop</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="gold-bg"></div>
+
+  <!-- ===== MAIN PAGE ===== -->
+  <div id="mainPage" class="page active">
+    <header class="shop-header">
+      <h1 class="gold-text shimmer">GOLDEN SHOP</h1>
+      <button id="adminBtn" class="admin-btn" title="Admin">
+        <i class="fas fa-lock"></i>
+      </button>
+      <div class="header-line"></div>
+    </header>
+
+    <section class="slideshow-container">
+      <div class="slideshow">
+        <div class="slideshow-glow"></div>
+        <div class="slide active">
+          <img src="https://i.ibb.co/HDgFZBLR/file-00000000f90882119f2ffc37c6e56dc3.png" alt="Banner 1">
+        </div>
+        <div class="slide">
+          <img src="https://i.ibb.co/NgCQwbyc/file-0000000080d8821183d82cb926bb5102.png" alt="Banner 2">
+        </div>
+        <div class="slide">
+          <img src="https://i.ibb.co/pjdVcH4X/file-000000008b2c8211a104fd1c068e9c72.png" alt="Banner 3">
+        </div>
+        <div class="slide-dots"></div>
+      </div>
+    </section>
+
+    <section class="game-scroll">
+      <div class="game-grid" id="gameGrid"></div>
+    </section>
+  </div>
+
+  <!-- ===== ITEM PAGE ===== -->
+  <div id="itemPage" class="page">
+    <header class="item-header">
+      <button class="back-btn" id="backBtn"><i class="fas fa-arrow-left"></i></button>
+      <h2 id="itemPageTitle" class="gold-text">MLBB</h2>
+      <div class="header-spacer"></div>
+    </header>
+    <section class="item-scroll" id="itemScroll"></section>
+  </div>
+
+  <!-- ===== ADMIN LOGIN ===== -->
+  <div id="adminLoginPage" class="page">
+    <header class="item-header">
+      <button class="back-btn" id="adminBackBtn"><i class="fas fa-arrow-left"></i></button>
+      <h2 class="gold-text">ADMIN LOGIN</h2>
+      <div class="header-spacer"></div>
+    </header>
+    <div class="admin-login-wrap">
+      <div class="admin-login-box">
+        <i class="fas fa-shield-alt admin-icon"></i>
+        <p class="admin-hint">Password ထည့်ပါ</p>
+        <input type="password" id="adminPassword" class="admin-input" placeholder="••••••••" autocomplete="off">
+        <p id="adminError" class="admin-error"></p>
+        <button id="adminLoginBtn" class="admin-submit-btn">ဝင်ရောက်မည်</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ADMIN EDIT ===== -->
+  <div id="adminPage" class="page">
+    <header class="item-header">
+      <button class="back-btn" id="adminEditBackBtn"><i class="fas fa-arrow-left"></i></button>
+      <h2 class="gold-text">ADMIN PANEL</h2>
+      <div class="header-spacer"></div>
+    </header>
+    <section class="item-scroll" id="adminScroll"></section>
+  </div>
+
+<!-- ===== PURCHASE MODAL (POPUP) ===== -->
+<div id="purchaseModal" class="purchase-modal">
+  <div class="purchase-modal-overlay"></div>
+  <div class="purchase-modal-content">
+    <div class="purchase-modal-header">
+      <h3 class="gold-text">ဝယ်ယူမည်</h3>
+      <button id="purchaseCloseBtn" class="purchase-close-btn">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+
+    <div class="purchase-modal-body">
+      <!-- Item Summary -->
+      <div class="purchase-item-box">
+        <img id="purchaseItemImg" class="purchase-item-img" alt="">
+        <div class="purchase-item-detail">
+          <div id="purchaseItemName" class="purchase-item-name">Item</div>
+          <div id="purchaseItemPrice" class="purchase-item-price">-- Ks</div>
+        </div>
+      </div>
+
+      <!-- Payment Numbers -->
+      <div class="purchase-section-label">ငွေလွဲရန် ဖုန်းနံပါတ်</div>
+      <div class="pay-number-box">
+        <div class="pay-row">
+          <div class="pay-label">KPay / WavePay</div>
+          <div class="pay-name">Nang Phit</div>
+        </div>
+        <div class="pay-row">
+          <div class="pay-label">UAB Pay</div>
+          <div class="pay-name">Mg Sai Swam Hmine</div>
+        </div>
+        <div class="pay-phone-row">
+          <span class="pay-phone" id="payPhone">09666734847</span>
+          <button class="copy-btn" id="copyPhoneBtn"><i class="fas fa-copy"></i> Copy</button>
+        </div>
+      </div>
+
+      <!-- Order Form -->
+      <div class="purchase-section-label">အချက်အလက် ဖြည့်ပါ</div>
+      <div class="purchase-form">
+        <div class="form-group" id="mlbbFields">
+          <label>MLBB ID</label>
+          <input type="text" id="mlbbId" class="form-input" placeholder="ဥပမာ - 123456789">
+          <label>Server No</label>
+          <input type="text" id="mlbbServer" class="form-input" placeholder="ဥပမာ - 1234">
+        </div>
+
+        <div class="form-group" id="pubgFields" style="display:none;">
+          <label>PUBG ID</label>
+          <input type="text" id="pubgId" class="form-input" placeholder="ဥပမာ - 5123456789">
+        </div>
+
+        <div class="form-group" id="telegramFields" style="display:none;">
+          <p class="form-hint">Telegram Username ကို အောက်မှာ ဖြည့်ပါ</p>
+        </div>
+
+        <div class="form-group">
+          <label>Telegram Username <span class="optional" id="tgUsernameHint">(မဖြစ်မနေ မလို)</span></label>
+          <input type="text" id="tgUsername" class="form-input" placeholder="@username">
+        </div>
+
+        <div class="form-group">
+          <label>ငွေလွဲအတည်ပြု ဓာတ်ပုံ</label>
+          <input type="file" id="paymentScreenshot" accept="image/*" class="form-file" hidden>
+          <label for="paymentScreenshot" class="upload-btn">
+            <i class="fas fa-camera"></i> ဓာတ်ပုံ ရွေးမည်
+          </label>
+          <img id="screenshotPreview" class="screenshot-preview" style="display:none;" alt="preview">
+        </div>
+      </div>
+
+      <button id="confirmPurchaseBtn" class="confirm-purchase-btn">
+        <i class="fab fa-telegram"></i> ဝယ်ယူမည်
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HISTORY PAGE (မှတ်တန်း) ===== -->
+<div id="historyPage" class="page">
+  <header class="item-header">
+    <button class="back-btn" id="historyBackBtn"><i class="fas fa-arrow-left"></i></button>
+    <h2 class="gold-text">မှတ်တန်း</h2>
+    <div class="header-spacer"></div>
+  </header>
+  <section class="item-scroll" id="historyScroll"></section>
+</div>
+
+<!-- ===== FAQ PAGE ===== -->
+<div id="faqPage" class="page">
+  <header class="item-header">
+    <button class="back-btn" id="faqBackBtn"><i class="fas fa-arrow-left"></i></button>
+    <h2 class="gold-text">FAQ</h2>
+    <div class="header-spacer"></div>
+  </header>
+
+  <section class="item-scroll" id="faqScroll">
+
+    <!-- Terms & Conditions -->
+    <div class="faq-section-title">
+      <i class="fas fa-file-contract"></i> TERMS &amp; CONDITIONS
+    </div>
+
+    <div class="faq-card">
+      <ol class="faq-terms-list">
+        <li>Order မတင်မီ UID နှင့် Zone ID ကို သေချာစစ်ဆေးပါ။</li>
+        <li>ငွေလွှဲပြီးပါက Payment Screenshot ကို သိမ်းဆည်းထားပါ။</li>
+        <li>ငွေပေးချေမှုအတည်ပြုပြီးမှ Order ကို ဆောင်ရွက်ပေးပါမယ်။</li>
+        <li>တစ်ကြိမ်တင်ထားသော Order ကို ထပ်ခါတလဲလဲ မတင်ပါနှင့်။</li>
+        <li>System Maintenance ရှိပါက Top-up ဝန်ဆောင်မှု ယာယီရပ်နားနိုင်ပါတယ်။</li>
+        <li>မမှန်ကန်သော Payment Screenshot များ အသုံးပြုခြင်းကို ခွင့်မပြုပါ။</li>
+        <li>ပြဿနာတစ်စုံတစ်ရာရှိပါက Admin ထံ ဆက်သွယ်ပါ။</li>
+        <li>Customer များ၏ ကိုယ်ရေးကိုယ်တာအချက်အလက်များကို လုံခြုံစွာ ထိန်းသိမ်းပါမယ်။</li>
+      </ol>
+
+      <div class="faq-thanks">
+        ကျေးဇူးတင်ပါတယ်။ ယုံကြည်စွာ အားပေးမှုအတွက် ကျေးဇူးတင်ပါတယ်။
+      </div>
+    </div>
+
+    <!-- MLBB FAQ -->
+    <div class="faq-section-title">
+      <i class="fas fa-gem"></i> MLBB DIAMOND TOP-UP – FAQ
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-item">
+        <div class="faq-q">Q1. Diamond ဘယ်လိုဝယ်ယူရမလဲ။</div>
+        <div class="faq-a">A. Item From ထဲဝင်ပြီး MLBB Diamond Package ကိုရွေးချယ်ကာ UID / Zone ID ဖြည့်သွင်းပြီး Order တင်နိုင်ပါတယ်။</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q2. Diamond ဘယ်လောက်ကြာရင် ရောက်မလဲ။</div>
+        <div class="faq-a">A. ပုံမှန်အားဖြင့် မိနစ်အနည်းငယ်အတွင်း ရောက်ရှိပါတယ်။ အချို့အချိန်များတွင် System ကြန့်ကြာမှုရှိနိုင်ပါတယ်။</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q3. Payment ဘယ်လိုပေးချေရမလဲ။</div>
+        <div class="faq-a">A. From မှာ ဖော်ပြထားတဲ့ Payment နည်းလမ်းများဖြင့် ငွေပေးချေနိုင်ပါတယ်။</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q4. ငွေပေးပြီး Diamond မရောက်ရင် ဘယ်လိုလုပ်ရမလဲ။</div>
+        <div class="faq-a">A. Order ID နဲ့ Payment Screenshot ကို Admin ထံပေးပို့ပြီး စစ်ဆေးနိုင်ပါတယ်။</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q5. မှားယွင်းတဲ့ UID ဖြည့်မိရင် ပြန်ပြင်လို့ရလား။</div>
+        <div class="faq-a">A. Order မတင်မီ UID / Zone ID ကို သေချာစစ်ဆေးပေးပါ။ Top-up ပြီးဆုံးသွားပါက ပြန်လည်ပြင်ဆင်ပေးရန် မဖြစ်နိုင်ပါ။</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Q6. Refund ရနိုင်ပါသလား။</div>
+        <div class="faq-a">A. Order အခြေအနေနှင့် ပြဿနာအမျိုးအစားပေါ်မူတည်ပြီး Admin မှ စစ်ဆေးဆုံးဖြတ်ပေးပါမယ်။</div>
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <div class="faq-section-title">
+      <i class="fab fa-telegram"></i> ဆက်သွယ်ရန်
+    </div>
+
+    <div class="faq-card">
+      <div class="faq-contact-row">
+        <div class="faq-contact-label">Telegram Channel</div>
+        <a href="https://t.me/Nekoseller881" target="_blank" class="faq-contact-link">
+          <i class="fab fa-telegram"></i> @Nekoseller881
+        </a>
+      </div>
+      <div class="faq-contact-row">
+        <div class="faq-contact-label">အကူအညီလိုပါက ဆက်သွယ်ရန်</div>
+        <a href="https://t.me/Spiderman91" target="_blank" class="faq-contact-link">
+          <i class="fab fa-telegram"></i> @Spiderman91
+        </a>
+      </div>
+    </div>
+
+    <div style="height: 30px;"></div>
+
+  </section>
+</div>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <a href="#" class="nav-item"><i class="fas fa-store"></i><span>Shop</span></a>
+    <a href="#" class="nav-item"><i class="fas fa-clipboard-list"></i><span>မှတ်တန်း</span></a>
+    <a href="#" class="nav-item"><i class="fas fa-question-circle"></i><span>FAQ</span></a>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="script.js"></script>
+</body>
+</html><style>* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #d4af37;
+  --gold-light: #f5d76e;
+  --gold-bright: #ffe680;
+  --gold-dark: #a8832a;
+  --bg-dark: #050505;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg-dark);
+  color: var(--gold-light);
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+}
+
+/* ===== Animated Gold Background ===== */
+.gold-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(212, 175, 55, 0.12), transparent 45%),
+    radial-gradient(circle at 80% 90%, rgba(245, 215, 110, 0.08), transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.04), transparent 70%),
+    var(--bg-dark);
+  pointer-events: none;
+}
+
+.gold-bg::before,
+.gold-bg::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.5;
+  animation: floatGlow 12s ease-in-out infinite;
+}
+
+.gold-bg::before {
+  width: 200px;
+  height: 200px;
+  background: rgba(212, 175, 55, 0.25);
+  top: 10%;
+  left: -60px;
+}
+
+.gold-bg::after {
+  width: 260px;
+  height: 260px;
+  background: rgba(245, 215, 110, 0.15);
+  bottom: 10%;
+  right: -80px;
+  animation-delay: -6s;
+}
+
+@keyframes floatGlow {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -20px) scale(1.15); }
+}
+
+/* ===== Page container ===== */
+.page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  z-index: 2;
+}
+
+.page.active {
+  display: flex;
+  animation: pageIn 0.35s ease both;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ===== Header ===== */
+.shop-header {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 14px 10px 10px;
+  flex-shrink: 0;
+}
+
+.shop-header h1 {
+  font-size: 26px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  display: inline-block;
+}
+
+.gold-text {
+  background: linear-gradient(
+    100deg,
+    var(--gold-dark) 0%,
+    var(--gold) 20%,
+    var(--gold-bright) 40%,
+    #ffffff 50%,
+    var(--gold-bright) 60%,
+    var(--gold) 80%,
+    var(--gold-dark) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(245, 215, 110, 0.5));
+}
+
+.shimmer {
+  animation: shimmerMove 3.5s linear infinite;
+}
+
+@keyframes shimmerMove {
+  to { background-position: 200% center; }
+}
+
+.header-line {
+  width: 80px;
+  height: 2.5px;
+  margin: 6px auto 0;
+  border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), var(--gold), transparent);
+  box-shadow: 0 0 10px rgba(245, 215, 110, 0.7);
+}
+
+.admin-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.15), rgba(212, 175, 55, 0.05));
+  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+  transition: all 0.25s ease;
+}
+.admin-btn:active {
+  transform: scale(0.9);
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.3), rgba(212, 175, 55, 0.15));
+  box-shadow: 0 0 18px rgba(245, 215, 110, 0.6);
+}
+
+/* ===== Slideshow ===== */
+.slideshow-container {
+  position: relative;
+  z-index: 2;
+  padding: 4px 14px 10px;
+  flex-shrink: 0;
+}
+
+.slideshow {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  box-shadow:
+    0 0 16px rgba(212, 175, 55, 0.35),
+    inset 0 0 16px rgba(212, 175, 55, 0.1);
+  animation: pulseBorder 3s ease-in-out infinite;
+}
+
+@keyframes pulseBorder {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(212, 175, 55, 0.3), inset 0 0 14px rgba(212, 175, 55, 0.08);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(245, 215, 110, 0.55), inset 0 0 20px rgba(245, 215, 110, 0.15);
+  }
+}
+
+.slideshow-glow {
+  position: absolute;
+  inset: -2px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold-bright), transparent 40%, transparent 60%, var(--gold-bright));
+  opacity: 0.35;
+  z-index: 3;
+  pointer-events: none;
+  animation: shineSweep 4s linear infinite;
+  background-size: 200% 200%;
+}
+
+@keyframes shineSweep {
+  0% { background-position: 0% 0%; opacity: 0.2; }
+  50% { opacity: 0.45; }
+  100% { background-position: 200% 200%; opacity: 0.2; }
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.06);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.slide-dots {
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  z-index: 5;
+}
+
+.slide-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(245, 215, 110, 0.35);
+  transition: all 0.3s;
+}
+
+.slide-dots span.active {
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px var(--gold-bright);
+  width: 15px;
+  border-radius: 4px;
+}
+
+/* ===== Scroll Area ===== */
+.game-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  position: relative;
+  z-index: 2;
+  padding-bottom: 75px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+
+.game-scroll::-webkit-scrollbar,
+.item-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.game-scroll::-webkit-scrollbar-thumb,
+.item-scroll::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold), var(--gold-light));
+  border-radius: 4px;
+}
+
+.game-scroll::-webkit-scrollbar-track,
+.item-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ===== Game Grid ===== */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 4px 16px 20px;
+}
+
+.game-card {
+  position: relative;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.2px solid rgba(212, 175, 55, 0.6);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(212, 175, 55, 0.1),
+    inset 0 0 10px rgba(212, 175, 55, 0.06);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  animation: cardIn 0.5s ease both;
+  cursor: pointer;
+}
+
+@keyframes cardIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.game-card:active {
+  transform: scale(0.94);
+  box-shadow:
+    0 0 16px rgba(245, 215, 110, 0.6),
+    inset 0 0 14px rgba(245, 215, 110, 0.2);
+}
+
+.card-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, transparent 40%, rgba(245, 215, 110, 0.25) 50%, transparent 60%);
+  background-size: 250% 250%;
+  opacity: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.game-card:active .card-glow {
+  opacity: 1;
+  animation: glowSweep 0.8s ease;
+}
+
+@keyframes glowSweep {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 200%; }
+}
+
+.game-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+  background: linear-gradient(135deg, #1a1508, #0a0805);
+}
+
+.game-card:active img {
+  transform: scale(1.06);
+}
+
+.game-title {
+  text-align: center;
+  padding: 5px 2px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--gold-light);
+  background: linear-gradient(180deg, #0f0c05, #080604);
+  border-top: 1px solid rgba(212, 175, 55, 0.5);
+  text-shadow: 0 0 6px rgba(245, 215, 110, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== Item Page ===== */
+.item-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  padding: 12px 14px;
+  background: linear-gradient(180deg, #0f0c05, rgba(6, 4, 2, 0.6));
+  border-bottom: 1.5px solid var(--gold);
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+  flex-shrink: 0;
+}
+
+.back-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.15), rgba(212, 175, 55, 0.05));
+  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+.back-btn:active {
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.3), rgba(212, 175, 55, 0.15));
+  box-shadow: 0 0 18px rgba(245, 215, 110, 0.6);
+  transform: scale(0.92);
+  color: var(--gold-bright);
+}
+
+.item-header h2 {
+  flex: 1;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.header-spacer {
+  width: 42px;
+}
+
+.item-scroll {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: 90px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+  position: relative;
+  z-index: 2;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 16px 10px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold-bright);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), transparent);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 4px;
+  text-shadow: 0 0 8px rgba(245, 215, 110, 0.7);
+}
+
+.item-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 0 16px 12px;
+}
+
+.item-card {
+  position: relative;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1.2px solid rgba(212, 175, 55, 0.6);
+  box-shadow:
+    0 3px 10px rgba(0, 0, 0, 0.6),
+    inset 0 0 10px rgba(212, 175, 55, 0.06);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.item-card:active {
+  transform: scale(0.95);
+  box-shadow:
+    0 0 16px rgba(245, 215, 110, 0.6),
+    inset 0 0 14px rgba(245, 215, 110, 0.2);
+}
+
+.item-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  background: linear-gradient(135deg, #1a1508, #0a0805);
+}
+
+.item-info {
+  padding: 6px 4px 7px;
+  text-align: center;
+  border-top: 1px solid rgba(212, 175, 55, 0.5);
+  background: linear-gradient(180deg, #0f0c05, #080604);
+}
+
+.item-name {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold-light);
+  line-height: 1.2;
+  margin-bottom: 2px;
+  text-shadow: 0 0 5px rgba(245, 215, 110, 0.5);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.item-price {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  text-shadow: 0 0 8px rgba(255, 230, 128, 0.7);
+}
+
+.item-price.loading-price {
+  color: rgba(245, 215, 110, 0.35);
+  font-style: italic;
+  font-weight: 600;
+  animation: pricePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pricePulse {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.75; }
+}
+
+/* ===== Admin Login ===== */
+.admin-login-wrap {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.admin-login-box {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border: 1.5px solid var(--gold);
+  border-radius: 14px;
+  padding: 28px 22px;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
+  text-align: center;
+}
+.admin-icon {
+  font-size: 44px;
+  color: var(--gold-bright);
+  filter: drop-shadow(0 0 10px rgba(245, 215, 110, 0.7));
+  margin-bottom: 12px;
+}
+.admin-hint {
+  font-size: 13px;
+  color: var(--gold-light);
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+}
+.admin-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold);
+  background: #060402;
+  color: var(--gold-bright);
+  font-size: 16px;
+  letter-spacing: 2px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 8px;
+}
+.admin-input:focus {
+  box-shadow: 0 0 12px rgba(245, 215, 110, 0.5);
+}
+.admin-error {
+  color: #ff5c5c;
+  font-size: 12px;
+  min-height: 16px;
+  margin-bottom: 10px;
+}
+.admin-submit-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.25), rgba(212, 175, 55, 0.1));
+  color: var(--gold-bright);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+  transition: all 0.25s;
+}
+.admin-submit-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 20px rgba(245, 215, 110, 0.6);
+}
+
+/* ===== Admin Edit ===== */
+.admin-item-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border: 1.2px solid rgba(212, 175, 55, 0.5);
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 0 14px 8px;
+}
+.admin-item-row img {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  flex-shrink: 0;
+}
+.admin-item-info {
+  flex: 1;
+  min-width: 0;
+}
+.admin-item-name {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 2px;
+}
+.admin-item-price-input {
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 7px;
+  border: 1.2px solid rgba(212, 175, 55, 0.5);
+  background: #060402;
+  color: var(--gold-bright);
+  font-size: 13px;
+  font-weight: 700;
+  outline: none;
+  text-align: right;
+}
+.admin-item-price-input:focus {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 8px rgba(245, 215, 110, 0.5);
+}
+.admin-save-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 9px;
+  border: 1.2px solid var(--gold);
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.2), rgba(212, 175, 55, 0.06));
+  color: var(--gold-bright);
+  font-size: 16px;
+  cursor: pointer;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+}
+.admin-save-btn:active {
+  transform: scale(0.9);
+  box-shadow: 0 0 14px rgba(245, 215, 110, 0.7);
+}
+.admin-save-btn.saved {
+  background: linear-gradient(135deg, rgba(110, 240, 130, 0.25), rgba(110, 240, 130, 0.08));
+  border-color: #6ef082;
+  color: #6ef082;
+}
+.admin-save-btn:disabled {
+  opacity: 0.6;
+}
+
+.admin-section-title {
+  margin: 14px 14px 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  padding: 5px 10px;
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), transparent);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 4px;
+  text-shadow: 0 0 8px rgba(245, 215, 110, 0.6);
+}
+
+/* ===== Bottom Navigation ===== */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 10px 10px calc(10px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, #0f0c05, #060402);
+  border-top: 1.5px solid var(--gold);
+  box-shadow:
+    0 -4px 20px rgba(212, 175, 55, 0.25),
+    inset 0 1px 0 rgba(245, 215, 110, 0.2);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.nav-item i {
+  font-size: 17px;
+  filter: drop-shadow(0 0 4px rgba(245, 215, 110, 0.5));
+  transition: all 0.3s ease;
+}
+
+.nav-item span {
+  text-shadow: 0 0 6px rgba(245, 215, 110, 0.4);
+  transition: all 0.3s ease;
+}
+
+.nav-item:active,
+.nav-item.active {
+  background: linear-gradient(180deg, rgba(245, 215, 110, 0.18), rgba(212, 175, 55, 0.05));
+  box-shadow:
+    0 0 14px rgba(245, 215, 110, 0.4),
+    inset 0 0 10px rgba(245, 215, 110, 0.15);
+  border: 1px solid rgba(245, 215, 110, 0.5);
+}
+
+.nav-item:active i,
+.nav-item.active i {
+  color: var(--gold-bright);
+  filter: drop-shadow(0 0 10px rgba(255, 230, 128, 0.9));
+  transform: scale(1.1);
+}
+
+.nav-item:active span,
+.nav-item.active span {
+  color: var(--gold-bright);
+  text-shadow: 0 0 10px rgba(255, 230, 128, 0.8);
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 90px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: linear-gradient(135deg, #16130a, #0a0a0a);
+  border: 1.5px solid var(--gold);
+  color: var(--gold-bright);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  z-index: 9998;
+  max-width: 90vw;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 340px) {
+  .shop-header h1 { font-size: 20px; letter-spacing: 2px; }
+  .game-title { font-size: 9.5px; padding: 4px 1px; }
+  .item-name { font-size: 9px; }
+  .item-price { font-size: 10px; }
+  .nav-item { font-size: 11px; padding: 6px 12px; gap: 5px; }
+  .nav-item i { font-size: 15px; }
+  .slideshow-container { padding: 4px 10px 10px; }
+  .game-grid, .item-grid { padding: 4px 12px 20px; gap: 6px; }
+  .section-title { font-size: 12px; margin: 12px 12px 8px; }
+  .admin-btn { width: 34px; height: 34px; font-size: 13px; }
+}
+
+/* ===== Purchase Modal (Popup) ===== */
+.purchase-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.purchase-modal.show {
+  display: flex;
+  animation: modalFadeIn 0.25s ease;
+}
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.purchase-modal-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(3px);
+}
+
+.purchase-modal-content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border: 1.5px solid var(--gold);
+  border-radius: 16px;
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+  animation: modalPop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  overflow: hidden;
+}
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.85) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.purchase-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1.5px solid var(--gold);
+  background: linear-gradient(180deg, #0f0c05, rgba(6, 4, 2, 0.6));
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+  flex-shrink: 0;
+}
+.purchase-modal-header h3 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.purchase-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.15), rgba(212, 175, 55, 0.05));
+  border: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+}
+.purchase-close-btn:active {
+  transform: scale(0.9);
+  box-shadow: 0 0 14px rgba(245, 215, 110, 0.6);
+}
+
+.purchase-modal-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 0 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold) transparent;
+}
+.purchase-modal-body::-webkit-scrollbar { width: 4px; }
+.purchase-modal-body::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--gold), var(--gold-light));
+  border-radius: 4px;
+}
+
+/* Item summary */
+.purchase-item-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 14px 12px;
+  padding: 10px 12px;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border: 1.5px solid var(--gold);
+  border-radius: 12px;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.25);
+}
+.purchase-item-img {
+  width: 56px;
+  height: 56px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  flex-shrink: 0;
+  background: linear-gradient(135deg, #1a1508, #0a0805);
+}
+.purchase-item-detail { flex: 1; min-width: 0; }
+.purchase-item-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 4px;
+  text-shadow: 0 0 5px rgba(245, 215, 110, 0.5);
+}
+.purchase-item-price {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  text-shadow: 0 0 8px rgba(255, 230, 128, 0.7);
+}
+
+/* Section label */
+.purchase-section-label {
+  margin: 12px 14px 8px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: var(--gold-bright);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.2), transparent);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 4px;
+  text-shadow: 0 0 8px rgba(245, 215, 110, 0.7);
+}
+
+/* Payment box */
+.pay-number-box {
+  margin: 0 14px 8px;
+  padding: 12px 14px;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+}
+.pay-row { margin-bottom: 8px; }
+.pay-label {
+  font-size: 12px;
+  color: var(--gold-light);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.pay-name {
+  font-size: 14px;
+  color: var(--gold-bright);
+  font-weight: 700;
+  padding-left: 6px;
+  text-shadow: 0 0 6px rgba(245, 215, 110, 0.5);
+}
+.pay-phone-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(212, 175, 55, 0.4);
+}
+.pay-phone {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px rgba(255, 230, 128, 0.7);
+}
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1.2px solid var(--gold);
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.2), rgba(212, 175, 55, 0.06));
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.copy-btn:active {
+  transform: scale(0.94);
+  box-shadow: 0 0 12px rgba(245, 215, 110, 0.6);
+}
+.copy-btn.copied {
+  background: linear-gradient(135deg, rgba(110, 240, 130, 0.25), rgba(110, 240, 130, 0.08));
+  border-color: #6ef082;
+  color: #6ef082;
+}
+
+/* Form */
+.purchase-form {
+  margin: 0 14px;
+  padding: 14px;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+}
+.form-group { margin-bottom: 12px; }
+.form-group:last-child { margin-bottom: 0; }
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-light);
+  margin-bottom: 5px;
+  text-shadow: 0 0 5px rgba(245, 215, 110, 0.4);
+}
+.optional {
+  font-weight: 500;
+  font-size: 10px;
+  opacity: 0.7;
+}
+.form-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1.2px solid rgba(212, 175, 55, 0.5);
+  background: #060402;
+  color: var(--gold-bright);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s;
+}
+.form-input:focus {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 10px rgba(245, 215, 110, 0.5);
+}
+.form-input::placeholder { color: rgba(245, 215, 110, 0.3); }
+.form-hint {
+  font-size: 12px;
+  color: var(--gold-light);
+  opacity: 0.8;
+  font-style: italic;
+}
+.upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px;
+  border-radius: 9px;
+  border: 1.5px dashed var(--gold);
+  background: rgba(212, 175, 55, 0.06);
+  color: var(--gold-light);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.upload-btn:active {
+  background: rgba(245, 215, 110, 0.15);
+  box-shadow: 0 0 12px rgba(245, 215, 110, 0.4);
+}
+.screenshot-preview {
+  width: 100%;
+  margin-top: 10px;
+  border-radius: 9px;
+  border: 1.2px solid rgba(212, 175, 55, 0.6);
+  max-height: 180px;
+  object-fit: contain;
+  background: #060402;
+}
+
+.confirm-purchase-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: calc(100% - 28px);
+  margin: 16px 14px 0;
+  padding: 13px;
+  border-radius: 10px;
+  border: 1.5px solid var(--gold);
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.25), rgba(212, 175, 55, 0.1));
+  color: var(--gold-bright);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
+  transition: all 0.25s;
+}
+.confirm-purchase-btn:active {
+  transform: scale(0.97);
+  box-shadow: 0 0 20px rgba(245, 215, 110, 0.6);
+}
+.confirm-purchase-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== History Page (မှတ်တန်း) ===== */
+.history-empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--gold-light);
+  opacity: 0.6;
+  font-size: 14px;
+}
+.history-empty i {
+  font-size: 40px;
+  display: block;
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
+.history-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 14px 8px;
+  padding: 10px 12px;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border: 1.2px solid rgba(212, 175, 55, 0.5);
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+}
+.history-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  object-fit: cover;
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  flex-shrink: 0;
+  background: #060402;
+}
+.history-info { flex: 1; min-width: 0; }
+.history-game {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-light);
+  opacity: 0.8;
+  margin-bottom: 2px;
+}
+.history-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 3px;
+  text-shadow: 0 0 5px rgba(245, 215, 110, 0.5);
+}
+.history-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+.history-price {
+  font-weight: 800;
+  color: var(--gold-bright);
+  text-shadow: 0 0 6px rgba(255, 230, 128, 0.6);
+}
+.history-date {
+  color: var(--gold-light);
+  opacity: 0.7;
+}
+
+/* ===== FAQ Page ===== */
+.faq-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 14px 10px;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--gold-bright);
+  background: linear-gradient(90deg, rgba(212, 175, 55, 0.25), transparent);
+  border-left: 3px solid var(--gold-bright);
+  border-radius: 4px;
+  text-shadow: 0 0 8px rgba(245, 215, 110, 0.7);
+}
+.faq-section-title i {
+  color: var(--gold-bright);
+  filter: drop-shadow(0 0 5px rgba(245, 215, 110, 0.6));
+}
+
+.faq-card {
+  margin: 0 14px 8px;
+  padding: 14px 16px;
+  background: linear-gradient(160deg, #16130a, #0a0a0a);
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(212, 175, 55, 0.2);
+}
+
+/* Terms list */
+.faq-terms-list {
+  list-style: none;
+  counter-reset: terms;
+  padding: 0;
+  margin: 0;
+}
+.faq-terms-list li {
+  counter-increment: terms;
+  position: relative;
+  padding: 8px 0 8px 32px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--gold-light);
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+}
+.faq-terms-list li:last-child { border-bottom: none; }
+.faq-terms-list li::before {
+  content: counter(terms) ".";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 24px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  text-shadow: 0 0 6px rgba(245, 215, 110, 0.6);
+}
+
+.faq-thanks {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(212, 175, 55, 0.3);
+  font-size: 12px;
+  font-style: italic;
+  text-align: center;
+  color: var(--gold-light);
+  opacity: 0.85;
+  line-height: 1.5;
+}
+
+/* FAQ Q&A */
+.faq-item {
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+}
+.faq-item:last-child { border-bottom: none; padding-bottom: 0; }
+.faq-item:first-child { padding-top: 0; }
+
+.faq-q {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  margin-bottom: 5px;
+  line-height: 1.4;
+  text-shadow: 0 0 5px rgba(245, 215, 110, 0.5);
+}
+.faq-a {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--gold-light);
+  opacity: 0.9;
+  padding-left: 6px;
+  border-left: 2px solid rgba(212, 175, 55, 0.4);
+}
+
+/* Contact */
+.faq-contact-row {
+  padding: 10px 0;
+  border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+}
+.faq-contact-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+.faq-contact-row:first-child { padding-top: 0; }
+
+.faq-contact-label {
+  font-size: 12px;
+  color: var(--gold-light);
+  opacity: 0.85;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.faq-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1.2px solid var(--gold);
+  background: linear-gradient(135deg, rgba(245, 215, 110, 0.2), rgba(212, 175, 55, 0.06));
+  color: var(--gold-bright);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 0 10px rgba(212, 175, 55, 0.25);
+  transition: all 0.25s;
+}
+.faq-contact-link:active {
+  transform: scale(0.96);
+  box-shadow: 0 0 16px rgba(245, 215, 110, 0.6);
+}
+.faq-contact-link i {
+  font-size: 15px;
+  filter: drop-shadow(0 0 4px rgba(245, 215, 110, 0.6));
+}
+
+/* ===== Admin button hidden (still clickable) ===== */
+.admin-btn {
+  opacity: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: transparent !important;
+}</style><script>// script.js
+(function () {
+  'use strict';
+
+  // ========== FIREBASE ==========
+  const firebaseConfig = {
+    apiKey: "AIzaSyBDLh26r63KsEuNWJAedJX-XGgYDhBir7k",
+    authDomain: "shop-19b2c.firebaseapp.com",
+    databaseURL: "https://shop-19b2c-default-rtdb.asia-southeast1.firebasedatabase.app",
+    projectId: "shop-19b2c",
+    storageBucket: "shop-19b2c.firebasestorage.app",
+    messagingSenderId: "775622736507",
+    appId: "1:775622736507:web:5fbabd5bf52f797e5e40de",
+    measurementId: "G-S2CB899K4E"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const PRICES_REF = db.ref('prices');
+
+  const ADMIN_PASSWORD = 'Shop12345';
+
+  // ========== TELEGRAM BOT ==========
+  const TG_BOT_TOKEN = '8094270595:AAERziCUrOYf38DMOSReu1oOSEf2LLG_qS0';
+  const TG_CHAT_ID   = '@StarArcadeAdmin';
+
+  // ========== IMAGES ==========
+  const IMG = {
+    dia1: 'https://i.ibb.co/TBDxhZVN/Grid-Art-20261130-202151699.png',
+    dia2: 'https://i.ibb.co/mrX6Lk27/Grid-Art-20261130-202301241.png',
+    dia3: 'https://i.ibb.co/ZRP3mdLM/Grid-Art-20261130-202232326.png',
+    wp:   'https://i.ibb.co/RphCN6XH/Grid-Art-20261130-202413242.png',
+    epicWeek: 'https://i.ibb.co/0RFpLVDy/Grid-Art-20261130-202448668.png',
+    epicMonth:'https://i.ibb.co/23ZYkX1n/Grid-Art-20261130-202505837.png',
+    double: 'https://i.ibb.co/Y7TM27ns/Grid-Art-20261130-202338903.png',
+    uc1: 'https://i.ibb.co/4ZGXScJ3/Grid-Art-20261130-202537021.png',
+    uc2: 'https://i.ibb.co/0ppRfQ9g/Grid-Art-20261130-202603064.png',
+    uc3: 'https://i.ibb.co/wNZrrKW3/Grid-Art-20261130-202629177.png',
+    uc4: 'https://i.ibb.co/Jjkpnz0M/Grid-Art-20261130-202656735.png',
+    mythic: 'https://i.ibb.co/mr6hG97d/Grid-Art-20261130-202743778.png',
+    material: 'https://i.ibb.co/YSJf6cz/Grid-Art-20261130-202728273.png',
+    firstPack: 'https://i.ibb.co/B5qfyghb/Grid-Art-20261130-202714547.png',
+    tgPrem: 'https://i.ibb.co/6R326CKw/Grid-Art-20261130-202816518.png',
+    tgStar: 'https://i.ibb.co/GvqGGCVB/Grid-Art-20261130-202840503.png'
+  };
+
+  // ========== CATALOG ==========
+  const CATALOG = [
+    {
+      id: 'mlbb',
+      name: 'MLBB',
+      icon: 'https://i.ibb.co/rK1kL9Rs/5ba3d73b381296e3b90bb963ad309798.jpg',
+      sections: [
+        {
+          title: 'MLBB Diamond',
+          items: [
+            { name: '86 Diamonds', icon: IMG.dia1 },
+            { name: '172 Diamonds', icon: IMG.dia1 },
+            { name: '257 Diamonds', icon: IMG.dia1 },
+            { name: '343 Diamonds', icon: IMG.dia1 },
+            { name: '344 Diamonds', icon: IMG.dia1 },
+            { name: '429 Diamonds', icon: IMG.dia1 },
+            { name: '514 Diamonds', icon: IMG.dia1 },
+            { name: '600 Diamonds', icon: IMG.dia1 },
+            { name: '706 Diamonds', icon: IMG.dia2 },
+            { name: '792 Diamonds', icon: IMG.dia2 },
+            { name: '878 Diamonds', icon: IMG.dia2 },
+            { name: '963 Diamonds', icon: IMG.dia2 },
+            { name: '1049 Diamonds', icon: IMG.dia2 },
+            { name: '1135 Diamonds', icon: IMG.dia2 },
+            { name: '1220 Diamonds', icon: IMG.dia2 },
+            { name: '1412 Diamonds', icon: IMG.dia2 },
+            { name: '1584 Diamonds', icon: IMG.dia2 },
+            { name: '1755 Diamonds', icon: IMG.dia3 },
+            { name: '2195 Diamonds', icon: IMG.dia3 },
+            { name: '2901 Diamonds', icon: IMG.dia3 },
+            { name: '3688 Diamonds', icon: IMG.dia3 },
+            { name: '4390 Diamonds', icon: IMG.dia3 },
+            { name: '5532 Diamonds', icon: IMG.dia3 },
+            { name: '9288 Diamonds', icon: IMG.dia3 },
+            { name: '11483 Diamonds', icon: IMG.dia3 }
+          ]
+        },
+        {
+          title: 'Weekly Pass',
+          items: [{ name: '1 Weekly Pass', icon: IMG.wp }]
+        },
+        {
+          title: 'Double Diamond & Special',
+          items: [
+            { name: '50+50 Diamonds', icon: IMG.double },
+            { name: '150+150 Diamonds', icon: IMG.double },
+            { name: '250+250 Diamonds', icon: IMG.double },
+            { name: '500+500 Diamonds', icon: IMG.double },
+            { name: 'အပတ်စဉ် Epic အထုပ်', icon: IMG.epicWeek },
+            { name: 'လစဉ် Epic အထုပ်', icon: IMG.epicMonth }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'pubg',
+      name: 'PUBG',
+      icon: 'https://i.ibb.co/jv5WzJL9/3d6e973dbc5062b97facc26016f1b5ba.jpg',
+      sections: [
+        {
+          title: 'PUBG UC',
+          items: [
+            { name: '60 UC', icon: IMG.uc1 },
+            { name: '120 UC', icon: IMG.uc1 },
+            { name: '180 UC', icon: IMG.uc2 },
+            { name: '325 UC', icon: IMG.uc2 },
+            { name: '385 UC', icon: IMG.uc3 },
+            { name: '720 UC', icon: IMG.uc3 },
+            { name: '1800 UC', icon: IMG.uc4 },
+            { name: '8100 UC', icon: IMG.uc4 }
+          ]
+        },
+        {
+          title: 'Special Packs',
+          items: [
+            { name: 'Mythic Emblem Pack', icon: IMG.mythic },
+            { name: 'Material Pack', icon: IMG.material },
+            { name: 'First Purchase Pack', icon: IMG.firstPack }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'telegram',
+      name: 'Telegram',
+      icon: 'https://i.ibb.co/bR3Jv79N/5c2df0b57b5f55fc60a408c4a1dfae79.jpg',
+      sections: [
+        {
+          title: 'Telegram Premium',
+          items: [
+            { name: '1 Month (log in)', icon: IMG.tgPrem },
+            { name: '3 Months', icon: IMG.tgPrem },
+            { name: '6 Months', icon: IMG.tgPrem },
+            { name: '12 Months', icon: IMG.tgPrem }
+          ]
+        },
+        {
+          title: 'Telegram Stars',
+          items: [
+            { name: '50 Stars', icon: IMG.tgStar },
+            { name: '75 Stars', icon: IMG.tgStar },
+            { name: '100 Stars', icon: IMG.tgStar },
+            { name: '150 Stars', icon: IMG.tgStar },
+            { name: '200 Stars', icon: IMG.tgStar },
+            { name: '300 Stars', icon: IMG.tgStar },
+            { name: '400 Stars', icon: IMG.tgStar },
+            { name: '500 Stars', icon: IMG.tgStar },
+            { name: '600 Stars', icon: IMG.tgStar },
+            { name: '700 Stars', icon: IMG.tgStar },
+            { name: '800 Stars', icon: IMG.tgStar },
+            { name: '900 Stars', icon: IMG.tgStar },
+            { name: '1000 Stars', icon: IMG.tgStar }
+          ]
+        }
+      ]
+    }
+  ];
+
+  // ========== INDEXEDDB (PRICES) ==========
+  const DB_NAME = 'GoldenShopDB';
+  const DB_VERSION = 2;
+  const STORE_PRICES = 'prices';
+
+  function openIDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(DB_NAME, DB_VERSION);
+      req.onupgradeneeded = (e) => {
+        const idb = e.target.result;
+        if (!idb.objectStoreNames.contains(STORE_PRICES)) idb.createObjectStore(STORE_PRICES);
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbGet(key) {
+    const idb = await openIDB();
+    return new Promise((resolve, reject) => {
+      const tx = idb.transaction(STORE_PRICES, 'readonly');
+      const req = tx.objectStore(STORE_PRICES).get(key);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbSet(key, value) {
+    const idb = await openIDB();
+    return new Promise((resolve, reject) => {
+      const tx = idb.transaction(STORE_PRICES, 'readwrite');
+      tx.objectStore(STORE_PRICES).put(value, key);
+      tx.oncomplete = () => resolve();
+      tx.onerror = () => reject(tx.error);
+    });
+  }
+
+  // ========== STATE ==========
+  let PRICE_MAP = {};
+  let CURRENT_GAME_ID = null;
+  let realtimeStarted = false;
+  let currentPurchase = null;
+  let purchaseModalEl = null;
+
+  // ========== UI REFS ==========
+  const toastEl = document.getElementById('toast');
+  const gameGrid = document.getElementById('gameGrid');
+  const itemPageTitle = document.getElementById('itemPageTitle');
+  const itemScroll = document.getElementById('itemScroll');
+  const adminScroll = document.getElementById('adminScroll');
+
+  const mainPage = document.getElementById('mainPage');
+  const itemPage = document.getElementById('itemPage');
+  const adminLoginPage = document.getElementById('adminLoginPage');
+  const adminPage = document.getElementById('adminPage');
+  const historyPage = document.getElementById('historyPage');
+  const faqPage = document.getElementById('faqPage');
+
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2000);
+  }
+  function showPage(page) {
+    [mainPage, itemPage, adminLoginPage, adminPage, historyPage, faqPage].forEach((p) => {
+      if (p) p.classList.remove('active');
+    });
+    if (page) page.classList.add('active');
+  }
+  function formatPrice(n) {
+    if (n == null || n === '') return null;
+    return Number(n).toLocaleString('en-US');
+  }
+
+  // ========== PRICE HELPERS ==========
+  function getPrice(gameId, sIdx, iIdx) {
+    const g = PRICE_MAP[gameId];
+    if (!g) return null;
+    const s = g[sIdx];
+    if (!s) return null;
+    const v = s[iIdx];
+    return v != null ? v : null;
+  }
+
+  function setLocalPrice(gameId, sIdx, iIdx, value) {
+    if (!PRICE_MAP[gameId]) PRICE_MAP[gameId] = {};
+    if (!PRICE_MAP[gameId][sIdx]) PRICE_MAP[gameId][sIdx] = {};
+    PRICE_MAP[gameId][sIdx][iIdx] = value;
+  }
+
+  function isPriceMapEqual(a, b) {
+    return JSON.stringify(a || {}) === JSON.stringify(b || {});
+  }
+
+  // ========== INIT ==========
+  async function init() {
+    renderGameGrid();
+    startSlideshow();
+    setupNav();
+    setupAdmin();
+    setupPurchase();
+    setupHistoryNav();
+
+    try {
+      const cached = await idbGet('all');
+      if (cached && typeof cached === 'object' && Object.keys(cached).length > 0) {
+        PRICE_MAP = cached;
+        console.log('[Init] Cache loaded:', Object.keys(PRICE_MAP).length, 'games');
+        refreshVisibleUI();
+      }
+    } catch (e) {
+      console.warn('[Init] IDB read failed:', e);
+    }
+
+    startRealtimeListener();
+  }
+
+  // ========== REALTIME ==========
+  function startRealtimeListener() {
+    if (realtimeStarted) return;
+    realtimeStarted = true;
+
+    PRICES_REF.on('value', async (snapshot) => {
+      const remote = snapshot.val() || {};
+      if (isPriceMapEqual(remote, PRICE_MAP)) return;
+
+      console.log('[Realtime] Data updated from Firebase');
+      PRICE_MAP = remote;
+
+      try {
+        await idbSet('all', PRICE_MAP);
+      } catch (e) {
+        console.warn('[Realtime] IDB update failed:', e);
+      }
+
+      refreshVisibleUI();
+    });
+  }
+
+  function refreshVisibleUI() {
+    if (itemPage.classList.contains('active') && CURRENT_GAME_ID) {
+      renderSections(getGameById(CURRENT_GAME_ID));
+    }
+    if (adminPage.classList.contains('active')) {
+      renderAdminSections();
+    }
+  }
+
+  function getGameById(id) { return CATALOG.find((g) => g.id === id); }
+
+  // ========== GAME GRID ==========
+  function renderGameGrid() {
+    gameGrid.innerHTML = '';
+    CATALOG.forEach((game) => {
+      const card = document.createElement('div');
+      card.className = 'game-card';
+
+      const glow = document.createElement('div');
+      glow.className = 'card-glow';
+
+      const img = document.createElement('img');
+      img.src = game.icon;
+      img.alt = game.name;
+
+      const title = document.createElement('div');
+      title.className = 'game-title';
+      title.textContent = game.name;
+
+      card.appendChild(glow);
+      card.appendChild(img);
+      card.appendChild(title);
+      card.addEventListener('click', () => openGame(game.id));
+      gameGrid.appendChild(card);
+    });
+  }
+
+  // ========== ITEM PAGE ==========
+  function openGame(gameId) {
+    const game = getGameById(gameId);
+    if (!game) return;
+    CURRENT_GAME_ID = gameId;
+    itemPageTitle.textContent = game.name;
+    renderSections(game);
+    itemScroll.scrollTop = 0;
+    showPage(itemPage);
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+  function closeGame() {
+    showPage(mainPage);
+    CURRENT_GAME_ID = null;
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+
+  function renderSections(game) {
+    itemScroll.innerHTML = '';
+    game.sections.forEach((section, sIdx) => {
+      const titleEl = document.createElement('div');
+      titleEl.className = 'section-title';
+      titleEl.textContent = section.title;
+      itemScroll.appendChild(titleEl);
+
+      const grid = document.createElement('div');
+      grid.className = 'item-grid';
+      section.items.forEach((item, iIdx) => {
+        grid.appendChild(createItemCard(item, game.id, sIdx, iIdx));
+      });
+      itemScroll.appendChild(grid);
+    });
+  }
+
+  function createItemCard(item, gameId, sIdx, iIdx) {
+    const card = document.createElement('div');
+    card.className = 'item-card';
+
+    const img = document.createElement('img');
+    img.className = 'item-img';
+    img.alt = item.name;
+    img.loading = 'lazy';
+    if (item.icon) img.src = item.icon;
+
+    const info = document.createElement('div');
+    info.className = 'item-info';
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'item-name';
+    nameEl.textContent = item.name;
+
+    const priceEl = document.createElement('div');
+    priceEl.className = 'item-price';
+    const price = getPrice(gameId, sIdx, iIdx);
+    const formatted = formatPrice(price);
+    if (formatted == null) {
+      priceEl.textContent = '-- Ks';
+      priceEl.classList.add('loading-price');
+    } else {
+      priceEl.textContent = formatted + ' Ks';
+    }
+
+    info.appendChild(nameEl);
+    info.appendChild(priceEl);
+    card.appendChild(img);
+    card.appendChild(info);
+
+    card.addEventListener('click', () => {
+      if (navigator.vibrate) navigator.vibrate(8);
+      openPurchaseModal(gameId, sIdx, iIdx);
+    });
+    return card;
+  }
+
+  // ========== SLIDESHOW ==========
+  function startSlideshow() {
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.querySelector('.slide-dots');
+    if (!slides.length || !dotsContainer) return;
+
+    let currentSlide = 0;
+    const SLIDE_INTERVAL = 5000;
+
+    slides.forEach((_, i) => {
+      const dot = document.createElement('span');
+      if (i === 0) dot.classList.add('active');
+      dotsContainer.appendChild(dot);
+    });
+    const dots = dotsContainer.querySelectorAll('span');
+
+    function showSlide(index) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === index));
+      dots.forEach((d, i) => d.classList.toggle('active', i === index));
+      currentSlide = index;
+    }
+    function nextSlide() { showSlide((currentSlide + 1) % slides.length); }
+
+    showSlide(0);
+    setInterval(nextSlide, SLIDE_INTERVAL);
+  }
+
+  // ========== NAV ==========
+  function setupNav() {
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach((item, index) => {
+      if (index === 0) item.classList.add('active');
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        navItems.forEach((n) => n.classList.remove('active'));
+        item.classList.add('active');
+        if (navigator.vibrate) navigator.vibrate(15);
+
+        if (index === 0) {
+          showPage(mainPage);
+        } else if (index === 1) {
+          showPage(historyPage);
+          renderHistoryPage();
+        } else if (index === 2) {
+          showPage(faqPage);
+        }
+      });
+    });
+  }
+
+  // ========== ADMIN ==========
+  function setupAdmin() {
+    const adminBtn = document.getElementById('adminBtn');
+    const adminBackBtn = document.getElementById('adminBackBtn');
+    const adminEditBackBtn = document.getElementById('adminEditBackBtn');
+    const adminPasswordInput = document.getElementById('adminPassword');
+    const adminError = document.getElementById('adminError');
+    const adminLoginBtn = document.getElementById('adminLoginBtn');
+    const backBtn = document.getElementById('backBtn');
+
+    backBtn.addEventListener('click', closeGame);
+
+    adminBtn.addEventListener('click', () => {
+      adminPasswordInput.value = '';
+      adminError.textContent = '';
+      showPage(adminLoginPage);
+      setTimeout(() => adminPasswordInput.focus(), 300);
+      if (navigator.vibrate) navigator.vibrate(10);
+    });
+
+    adminBackBtn.addEventListener('click', () => showPage(mainPage));
+    adminEditBackBtn.addEventListener('click', () => showPage(mainPage));
+
+    function tryLogin() {
+      if (adminPasswordInput.value === ADMIN_PASSWORD) {
+        adminError.textContent = '';
+        renderAdminSections();
+        showPage(adminPage);
+        if (navigator.vibrate) navigator.vibrate(20);
+      } else {
+        adminError.textContent = 'Password မှားနေသည်';
+        adminPasswordInput.value = '';
+        adminPasswordInput.focus();
+        if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
+      }
+    }
+    adminLoginBtn.addEventListener('click', tryLogin);
+    adminPasswordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') tryLogin();
+    });
+  }
+
+  function renderAdminSections() {
+    adminScroll.innerHTML = '';
+    CATALOG.forEach((game) => {
+      const gt = document.createElement('div');
+      gt.className = 'admin-section-title';
+      gt.textContent = `🎮 ${game.name}`;
+      adminScroll.appendChild(gt);
+
+      game.sections.forEach((section, sIdx) => {
+        const st = document.createElement('div');
+        st.className = 'admin-section-title';
+        st.style.fontSize = '11px';
+        st.style.opacity = '0.85';
+        st.textContent = `-- ${section.title}`;
+        adminScroll.appendChild(st);
+
+        section.items.forEach((item, iIdx) => {
+          adminScroll.appendChild(createAdminRow(game, item, sIdx, iIdx));
+        });
+      });
+    });
+  }
+
+  function createAdminRow(game, item, sIdx, iIdx) {
+    const row = document.createElement('div');
+    row.className = 'admin-item-row';
+
+    const img = document.createElement('img');
+    img.src = item.icon;
+    img.alt = item.name;
+
+    const info = document.createElement('div');
+    info.className = 'admin-item-info';
+
+    const nameEl = document.createElement('div');
+    nameEl.className = 'admin-item-name';
+    nameEl.textContent = item.name;
+
+    const input = document.createElement('input');
+    input.type = 'number';
+    input.className = 'admin-item-price-input';
+    const currentPrice = getPrice(game.id, sIdx, iIdx);
+    input.value = currentPrice != null ? currentPrice : '';
+    input.placeholder = 'Price (Ks)';
+    input.inputMode = 'numeric';
+
+    info.appendChild(nameEl);
+    info.appendChild(input);
+
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'admin-save-btn';
+    saveBtn.innerHTML = '<i class="fas fa-save"></i>';
+
+    saveBtn.addEventListener('click', async () => {
+      const newPrice = Number(input.value);
+      if (isNaN(newPrice) || newPrice < 0 || input.value === '') {
+        showToast('ဈေးနှုန်း မှန်ကန်စွာ ထည့်ပါ');
+        return;
+      }
+      const path = `${game.id}/${sIdx}/${iIdx}`;
+      saveBtn.disabled = true;
+      saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+      try {
+        await PRICES_REF.child(path).set(newPrice);
+        setLocalPrice(game.id, sIdx, iIdx, newPrice);
+        await idbSet('all', PRICE_MAP);
+
+        saveBtn.classList.add('saved');
+        saveBtn.innerHTML = '<i class="fas fa-check"></i>';
+        showToast('ဈေးနှုန်း ပြင်ပြီးပါပြီ');
+        if (navigator.vibrate) navigator.vibrate(15);
+        setTimeout(() => {
+          saveBtn.classList.remove('saved');
+          saveBtn.innerHTML = '<i class="fas fa-save"></i>';
+          saveBtn.disabled = false;
+        }, 1500);
+      } catch (err) {
+        console.error('[Admin Save] Error:', err);
+        saveBtn.innerHTML = '<i class="fas fa-times"></i>';
+        showToast('သိမ်းဆည်းမှု မအောင်မြင်ပါ');
+        setTimeout(() => {
+          saveBtn.innerHTML = '<i class="fas fa-save"></i>';
+          saveBtn.disabled = false;
+        }, 1500);
+      }
+    });
+
+    row.appendChild(img);
+    row.appendChild(info);
+    row.appendChild(saveBtn);
+    return row;
+  }
+
+  // ============================================================
+  // ========== PURCHASE MODAL (POPUP) ==========================
+  // ============================================================
+  function setupPurchase() {
+    purchaseModalEl = document.getElementById('purchaseModal');
+    const closeBtn = document.getElementById('purchaseCloseBtn');
+    const overlay = purchaseModalEl.querySelector('.purchase-modal-overlay');
+    const copyPhoneBtn = document.getElementById('copyPhoneBtn');
+    const confirmBtn = document.getElementById('confirmPurchaseBtn');
+    const screenshotInput = document.getElementById('paymentScreenshot');
+    const screenshotPrev = document.getElementById('screenshotPreview');
+
+    closeBtn.addEventListener('click', closePurchaseModal);
+    overlay.addEventListener('click', closePurchaseModal);
+
+    copyPhoneBtn.addEventListener('click', async () => {
+      const phone = '09666734847';
+      try {
+        await navigator.clipboard.writeText(phone);
+      } catch (e) {
+        const ta = document.createElement('textarea');
+        ta.value = phone;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      copyPhoneBtn.classList.add('copied');
+      copyPhoneBtn.innerHTML = '<i class="fas fa-check"></i> Copied';
+      showToast('ဖုန်းနံပါတ် ကူးပြီးပါပြီ');
+      if (navigator.vibrate) navigator.vibrate(15);
+      setTimeout(() => {
+        copyPhoneBtn.classList.remove('copied');
+        copyPhoneBtn.innerHTML = '<i class="fas fa-copy"></i> Copy';
+      }, 2000);
+    });
+
+    screenshotInput.addEventListener('change', () => {
+      const file = screenshotInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        screenshotPrev.src = e.target.result;
+        screenshotPrev.style.display = 'block';
+      };
+      reader.readAsDataURL(file);
+    });
+
+    confirmBtn.addEventListener('click', handleConfirmPurchase);
+  }
+
+  function openPurchaseModal(gameId, sIdx, iIdx) {
+    const game = getGameById(gameId);
+    if (!game) return;
+    const section = game.sections[sIdx];
+    if (!section) return;
+    const item = section.items[iIdx];
+    if (!item) return;
+
+    const price = getPrice(gameId, sIdx, iIdx);
+    currentPurchase = { gameId, gameName: game.name, itemName: item.name, price, sIdx, iIdx, icon: item.icon };
+
+    document.getElementById('purchaseItemImg').src = item.icon || '';
+    document.getElementById('purchaseItemImg').alt = item.name;
+    document.getElementById('purchaseItemName').textContent = item.name;
+    document.getElementById('purchaseItemPrice').textContent = price != null
+      ? Number(price).toLocaleString('en-US') + ' Ks'
+      : '-- Ks';
+
+    document.getElementById('mlbbId').value = '';
+    document.getElementById('mlbbServer').value = '';
+    document.getElementById('pubgId').value = '';
+    document.getElementById('tgUsername').value = '';
+    const ssInput = document.getElementById('paymentScreenshot');
+    const ssPrev = document.getElementById('screenshotPreview');
+    ssInput.value = '';
+    ssPrev.style.display = 'none';
+    ssPrev.src = '';
+
+    document.getElementById('mlbbFields').style.display     = gameId === 'mlbb' ? 'block' : 'none';
+    document.getElementById('pubgFields').style.display     = gameId === 'pubg' ? 'block' : 'none';
+    document.getElementById('telegramFields').style.display = gameId === 'telegram' ? 'block' : 'none';
+
+    // Telegram Username hint: MLBB/PUBG = optional, Telegram = required
+    const tgHint = document.getElementById('tgUsernameHint');
+    if (tgHint) {
+      if (gameId === 'telegram') {
+        tgHint.textContent = '(မဖြစ်မနေ လို)';
+        tgHint.style.color = '#ffb84d';
+        tgHint.style.opacity = '1';
+      } else {
+        tgHint.textContent = '(မဖြစ်မနေ မလို)';
+        tgHint.style.color = '';
+        tgHint.style.opacity = '0.7';
+      }
+    }
+
+    purchaseModalEl.classList.add('show');
+    document.body.style.overflow = 'hidden';
+    if (navigator.vibrate) navigator.vibrate(10);
+  }
+
+  function closePurchaseModal() {
+    if (!purchaseModalEl) return;
+    purchaseModalEl.classList.remove('show');
+    document.body.style.overflow = '';
+    if (navigator.vibrate) navigator.vibrate(8);
+  }
+
+  async function handleConfirmPurchase() {
+    if (!currentPurchase) return;
+
+    const confirmBtn = document.getElementById('confirmPurchaseBtn');
+    const { gameId, gameName, itemName, price } = currentPurchase;
+
+    const mlbbIdVal = document.getElementById('mlbbId').value.trim();
+    const mlbbServerVal = document.getElementById('mlbbServer').value.trim();
+    const pubgIdVal = document.getElementById('pubgId').value.trim();
+    const tgUsernameVal = document.getElementById('tgUsername').value.trim();
+    const screenshotInput = document.getElementById('paymentScreenshot');
+    const file = screenshotInput.files[0];
+
+    // Validation
+    if (gameId === 'mlbb') {
+      if (!mlbbIdVal || !mlbbServerVal) {
+        showToast('MLBB ID နှင့် Server No ဖြည့်ပါ');
+        return;
+      }
+    } else if (gameId === 'pubg') {
+      if (!pubgIdVal) {
+        showToast('PUBG ID ဖြည့်ပါ');
+        return;
+      }
+    } else if (gameId === 'telegram') {
+      // Telegram အတွက် Username မဖြစ်မနေ လို
+      if (!tgUsernameVal) {
+        showToast('Telegram Username ဖြည့်ပါ');
+        return;
+      }
+    }
+
+    if (!file) {
+      showToast('ငွေလွဲအတည်ပြု ဓာတ်ပုံ ထည့်ပါ');
+      return;
+    }
+
+    confirmBtn.disabled = true;
+    confirmBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> ပို့နေသည်...';
+
+    try {
+      const lines = [
+        '<b>Golden Shop - ဝယ်ယူမှု အသစ်</b>',
+        '',
+        `Game: <b>${gameName}</b>`,
+        `Item: <b>${itemName}</b>`,
+        `Price: <b>${price != null ? Number(price).toLocaleString('en-US') + ' Ks' : 'N/A'}</b>`,
+        ''
+      ];
+
+      if (gameId === 'mlbb') {
+        lines.push(`MLBB ID: <b>${mlbbIdVal}</b>`);
+        lines.push(`Server: <b>${mlbbServerVal}</b>`);
+      } else if (gameId === 'pubg') {
+        lines.push(`PUBG ID: <b>${pubgIdVal}</b>`);
+      }
+
+      if (tgUsernameVal) {
+        lines.push(`Telegram: <b>${tgUsernameVal}</b>`);
+      }
+
+      lines.push('');
+      lines.push('ငွေလွဲပြီး ဓာတ်ပုံ ပူးတွဲပါ');
+
+      const message = lines.join('\n');
+
+      const formData = new FormData();
+      formData.append('chat_id', TG_CHAT_ID);
+      formData.append('caption', message);
+      formData.append('parse_mode', 'HTML');
+      formData.append('photo', file, 'screenshot.jpg');
+
+      const res = await fetch(
+        `https://api.telegram.org/bot${TG_BOT_TOKEN}/sendPhoto`,
+        { method: 'POST', body: formData }
+      );
+      const data = await res.json();
+
+      if (!data.ok) throw new Error(data.description || 'Telegram send failed');
+
+      // Save to history (IndexedDB)
+      await savePurchaseToHistory({
+        game: gameName,
+        item: itemName,
+        price: price,
+        icon: currentPurchase.icon || '',
+        date: Date.now()
+      });
+
+      showToast('ပို့ပြီးပါပြီ! စောင့်ဆိုင်းပေးပါ');
+      if (navigator.vibrate) navigator.vibrate([30, 30, 30]);
+
+      screenshotInput.value = '';
+      const ssPrev = document.getElementById('screenshotPreview');
+      ssPrev.style.display = 'none';
+      ssPrev.src = '';
+
+      closePurchaseModal();
+
+    } catch (err) {
+      console.error('[Purchase] Telegram error:', err);
+      showToast('ပို့မှု မအောင်မြင်ပါ -- ထပ်စမ်းပါ');
+    } finally {
+      confirmBtn.disabled = false;
+      confirmBtn.innerHTML = '<i class="fab fa-telegram"></i> ဝယ်ယူမည်';
+    }
+  }
+
+  // ============================================================
+  // ========== HISTORY (IndexedDB - 12 hours) ==================
+  // ============================================================
+  const HISTORY_DB = 'GoldenShopHistoryDB';
+  const HISTORY_STORE = 'history';
+  const HISTORY_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+
+  function openHistoryDB() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(HISTORY_DB, 1);
+      req.onupgradeneeded = (e) => {
+        const idb = e.target.result;
+        if (!idb.objectStoreNames.contains(HISTORY_STORE)) {
+          idb.createObjectStore(HISTORY_STORE, { keyPath: 'id', autoIncrement: true });
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function savePurchaseToHistory(entry) {
+    try {
+      const idb = await openHistoryDB();
+      await cleanExpiredHistory(idb);
+
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(HISTORY_STORE, 'readwrite');
+        tx.objectStore(HISTORY_STORE).add(entry);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      });
+    } catch (e) {
+      console.warn('[History] save failed:', e);
+    }
+  }
+
+  function cleanExpiredHistory(idb) {
+    return new Promise((resolve) => {
+      const cutoff = Date.now() - HISTORY_TTL_MS;
+      const tx = idb.transaction(HISTORY_STORE, 'readwrite');
+      const store = tx.objectStore(HISTORY_STORE);
+      const req = store.openCursor();
+      req.onsuccess = (e) => {
+        const cursor = e.target.result;
+        if (cursor) {
+          if (cursor.value.date < cutoff) cursor.delete();
+          cursor.continue();
+        } else {
+          resolve();
+        }
+      };
+      req.onerror = () => resolve();
+    });
+  }
+
+  async function loadHistory() {
+    try {
+      const idb = await openHistoryDB();
+      await cleanExpiredHistory(idb);
+      const cutoff = Date.now() - HISTORY_TTL_MS;
+
+      return new Promise((resolve, reject) => {
+        const tx = idb.transaction(HISTORY_STORE, 'readonly');
+        const req = tx.objectStore(HISTORY_STORE).getAll();
+        req.onsuccess = () => {
+          const list = (req.result || []).filter((x) => x.date >= cutoff);
+          list.sort((a, b) => b.date - a.date);
+          resolve(list);
+        };
+        req.onerror = () => reject(req.error);
+      });
+    } catch (e) {
+      console.warn('[History] load failed:', e);
+      return [];
+    }
+  }
+
+  async function renderHistoryPage() {
+    const historyScroll = document.getElementById('historyScroll');
+    if (!historyScroll) return;
+
+    historyScroll.innerHTML = '<div class="history-empty"><i class="fas fa-spinner fa-spin"></i> ဖွင့်နေသည်...</div>';
+    const list = await loadHistory();
+
+    if (!list.length) {
+      historyScroll.innerHTML = '<div class="history-empty"><i class="fas fa-clipboard-list"></i> မှတ်တမ်း မရှိပါ<br><span style="font-size:11px;opacity:0.6;">12 နာရီအတွင်း ဝယ်ယူမှုများ ဒီနေရာမှာ ပြပါမည်</span></div>';
+      return;
+    }
+
+    historyScroll.innerHTML = '';
+    list.forEach((h) => {
+      const card = document.createElement('div');
+      card.className = 'history-card';
+
+      const img = document.createElement('img');
+      img.className = 'history-icon';
+      img.src = h.icon || '';
+      img.alt = h.item;
+
+      const info = document.createElement('div');
+      info.className = 'history-info';
+
+      const gameEl = document.createElement('div');
+      gameEl.className = 'history-game';
+      gameEl.textContent = h.game;
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'history-name';
+      nameEl.textContent = h.item;
+
+      const meta = document.createElement('div');
+      meta.className = 'history-meta';
+
+      const priceEl = document.createElement('span');
+      priceEl.className = 'history-price';
+      priceEl.textContent = h.price != null
+        ? Number(h.price).toLocaleString('en-US') + ' Ks'
+        : '-- Ks';
+
+      const dateEl = document.createElement('span');
+      dateEl.className = 'history-date';
+      const d = new Date(h.date);
+      dateEl.textContent = d.toLocaleDateString('en-GB') + ' ' +
+        d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
+      meta.appendChild(priceEl);
+      meta.appendChild(dateEl);
+      info.appendChild(gameEl);
+      info.appendChild(nameEl);
+      info.appendChild(meta);
+
+      card.appendChild(img);
+      card.appendChild(info);
+      historyScroll.appendChild(card);
+    });
+  }
+
+  // ========== HISTORY + FAQ NAV ==========
+  function setupHistoryNav() {
+    const historyBackBtn = document.getElementById('historyBackBtn');
+    if (historyBackBtn) {
+      historyBackBtn.addEventListener('click', () => {
+        showPage(mainPage);
+        if (navigator.vibrate) navigator.vibrate(10);
+      });
+    }
+
+    const faqBackBtn = document.getElementById('faqBackBtn');
+    if (faqBackBtn) {
+      faqBackBtn.addEventListener('click', () => {
+        showPage(mainPage);
+        if (navigator.vibrate) navigator.vibrate(10);
+      });
+    }
+  }
+
+  // ========== ANDROID BACK ==========
+  history.pushState({ page: 'main' }, '');
+  window.addEventListener('popstate', () => {
+    if (purchaseModalEl && purchaseModalEl.classList.contains('show')) {
+      closePurchaseModal();
+      history.pushState({ page: 'main' }, '');
+    } else if (historyPage && historyPage.classList.contains('active')) {
+      showPage(mainPage);
+      history.pushState({ page: 'main' }, '');
+    } else if (faqPage && faqPage.classList.contains('active')) {
+      showPage(mainPage);
+      history.pushState({ page: 'main' }, '');
+    } else if (itemPage.classList.contains('active')) {
+      closeGame();
+      history.pushState({ page: 'main' }, '');
+    } else if (adminPage.classList.contains('active')) {
+      showPage(mainPage);
+      history.pushState({ page: 'main' }, '');
+    } else if (adminLoginPage.classList.contains('active')) {
+      showPage(mainPage);
+      history.pushState({ page: 'main' }, '');
+    }
+  });
+
+  init();
+})();</script>
